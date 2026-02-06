@@ -1,1 +1,36 @@
-<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>GuessStuff Coffeehouse</title>\n    <style>\n        body { font-family: Arial, sans-serif; background-color: #f4e4d7; margin: 0; }\n        header { background-color: #7c4c3a; color: white; padding: 20px; text-align: center; }\n        .categories { margin: 20px; }\n        .category-button { padding: 10px 20px; margin: 5px; background-color: #cfa099; border: none; cursor: pointer; }\n        .music-player { text-align: center; margin-top: 20px; }\n        .mute-button { background-color: #c02439; color: white; border: none; padding: 10px; cursor: pointer; }\n    </style>\n</head>\n<body>\n    <header>\n        <h1>Welcome to GuessStuff Coffeehouse</h1>\n    </header>\n    <div class="categories">\n        <button class="category-button">Category 1</button>\n        <button class="category-button">Category 2</button>\n        <button class="category-button">Category 3</button>\n    </div>\n    <div class="music-player">\n        <audio controls id="musicPlayer">\n            <source src="your_music_file.mp3" type="audio/mpeg">\n            Your browser does not support the audio element.\n        </audio>\n        <button class="mute-button" onclick="muteMusic()">Mute</button>\n    </div>\n    <script>\n        function muteMusic() {\n            var player = document.getElementById('musicPlayer');\n            player.muted = !player.muted;\n        }\n    </script>\n</body>\n</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess Stuff</title>
+    <style>
+        audio { display: none; }
+        #muteButton { position: fixed; bottom: 10px; right: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Guess Stuff</h1>
+    <button onclick="location.href='category-one.html'">Category One</button>
+    <button onclick="location.href='category-two.html'">Category Two</button>
+    <button onclick="location.href='category-three.html'">Category Three</button>
+    <audio controls hidden>
+        <source src="audiofile.mp3" type="audio/mpeg">
+        Your browser does not support the audio tag.
+    </audio>
+    <button id="muteButton">Mute</button>
+    <script>
+        const audio = document.querySelector('audio');
+        const muteButton = document.getElementById('muteButton');
+        muteButton.addEventListener('click', function() {
+            if (audio.muted) {
+                audio.muted = false;
+                muteButton.textContent = 'Mute';
+            } else {
+                audio.muted = true;
+                muteButton.textContent = 'Unmute';
+            }
+        });
+    </script>
+</body>
+</html>
